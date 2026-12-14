@@ -1,0 +1,32 @@
+[project]
+name = "pfusch"
+version = "0.1.0"
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[tool.pixi.dependencies]
+python = "3.14.*"
+pyb2d3 = "*"
+
+[tool.pixi.pypi-dependencies]
+praylib = "*"      # not on conda-forge
+pyjs-pack = "*"
+
+[tool.pixi.tasks]
+game = "python app/main.py"
+build = "pyjs-pack build"
+serve = { cmd = "pyjs-pack serve --open", depends-on = ["build"] }
+
+# the browser build: packages from emscripten-forge
+[tool.pyjs-pack]
+appdir = "app"
+dependencies = ["praylib", "pyb2d3"]
+pre-main = "praylib"
+
+[tool.pyjs-pack.page]
+title = "pfusch"
+canvas = "resize"      # the game fills the page, also on a phone
+fullscreen = true
+background = "#222"
