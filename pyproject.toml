@@ -16,6 +16,7 @@ pyjs-pack = "*"
 
 [tool.pixi.tasks]
 game = "python app/main.py"
+test = "python tests/test_levels.py"
 build = "pyjs-pack build"
 serve = { cmd = "pyjs-pack serve --open", depends-on = ["build"] }
 
